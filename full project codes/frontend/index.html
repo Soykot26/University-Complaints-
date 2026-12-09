@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script>
+    (function () {
+      var theme = localStorage.getItem('campuscare-theme') || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusCare — Northern University Maintenance Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230066cc' stroke-width='1.8'><path d='M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z'/><path d='M10 6h4'/><path d='M10 10h4'/><path d='M10 14h4'/></svg>">
+</head>
+
+<body>
+
+  <!-- Floating Liquid Glass Pill Navbar -->
+  <div class="nav-sticky-wrap">
+    <nav class="navbar glass">
+      <div class="navbar-inner">
+        <a href="index.html" class="nav-brand">
+          <div class="nav-brand-icon" data-icon="building" data-icon-size="22"></div>
+          <div class="nav-brand-title">
+            <h2>CampusCare</h2>
+            <span>Northern University</span>
+          </div>
+        </a>
+
+        <div class="nav-mobile-actions">
+          <button type="button" class="theme-toggle-btn" id="themeToggleBtnMobile" title="Adjust Scrim Contrast"
+            aria-label="Toggle contrast">
+            <span class="theme-icon" data-icon="sun" data-icon-size="18"></span>
+          </button>
+          <button type="button" class="nav-hamburger-btn" id="navHamburgerBtn" title="Toggle navigation menu"
+            aria-label="Toggle navigation menu" aria-expanded="false">
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+          </button>
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="new-complaint.html">New Complaint</a></li>
+          <li class="nav-theme-desktop">
+            <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Adjust Scrim Contrast"
+              aria-label="Toggle contrast">
+              <span class="theme-icon" data-icon="sun" data-icon-size="18"></span>
+              <span class="theme-label">Light</span>
+            </button>
+          </li>
+          <li>
+            <span id="navUserBadge" style="display: none;"></span>
+          </li>
+          <li><a href="login.html" id="logoutBtn" class="btn-nav-action">Sign In</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Main Content Floating Over Northern University Campus Photo -->
+  <main class="main-content">
+
+    <!-- 1. Hero Card -> 12px gap -> Blue Glass Pill Below -->
+    <section class="card-action-stack hero-stack">
+      <div class="hero-card glass">
+        <div class="hero-greeting">Northern University Bangladesh</div>
+        <h1 class="hero-display-title">CampusCare Maintenance Portal</h1>
+        <p class="hero-body-large">
+          Report campus facility issues across all seven floors and track every repair from submission to resolution.
+        </p>
+      </div>
+      <a href="new-complaint.html" class="btn btn-primary btn-pill-lg glass blue">
+        <span data-icon="plusCircle" data-icon-size="22"></span>
+        <span>New Complaint</span>
+      </a>
+    </section>
+
+    <!-- 2. Recent Reports List Card -> 12px gap -> Glass Pill Below -->
+    <section class="card-action-stack">
+      <div class="list-glass-card glass">
+        <div class="list-card-header">
+          <h2>Recent Reports</h2>
+          <span style="font-size: 14px; color: var(--ink-secondary);">Live campus pipeline</span>
+        </div>
+
+        <div class="list-row">
+          <div class="list-row-left">
+            <div class="icon-tile-48" data-icon="zap" data-icon-size="24"></div>
+            <div style="min-width: 0;">
+              <div class="row-title">Ceiling fan mounting vibration in Room 201</div>
+              <div class="row-meta">Main Academic Building &middot; Electrical</div>
+            </div>
+          </div>
+          <span class="badge-glass badge-pending">Submitted</span>
+        </div>
+
+        <div class="list-row">
+          <div class="list-row-left">
+            <div class="icon-tile-48 assigned" data-icon="snowflake" data-icon-size="24"></div>
+            <div style="min-width: 0;">
+              <div class="row-title">Split AC water condensation leak in AI Lab</div>
+              <div class="row-meta">Room 304 &middot; Assigned to Karim</div>
+            </div>
+          </div>
+          <span class="badge-glass badge-assigned">Assigned</span>
+        </div>
+
+        <div class="list-row">
+          <div class="list-row-left">
+            <div class="icon-tile-48 in_progress" data-icon="monitor" data-icon-size="24"></div>
+            <div style="min-width: 0;">
+              <div class="row-title">Projector not working in Lecture Hall 1A</div>
+              <div class="row-meta">Room 101 &middot; Assigned to Rafiq</div>
+            </div>
+          </div>
+          <span class="badge-glass badge-in-progress">In Progress</span>
+        </div>
+
+        <div class="list-row">
+          <div class="list-row-left">
+            <div class="icon-tile-48 resolved" data-icon="droplets" data-icon-size="24"></div>
+            <div style="min-width: 0;">
+              <div class="row-title">Washroom tap valve replaced in Medical Center</div>
+              <div class="row-meta">Room 105 &middot; Resolved by Salam</div>
+            </div>
+          </div>
+          <span class="badge-glass badge-resolved">Resolved</span>
+        </div>
+      </div>
+
+      <a href="dashboard.html" class="btn btn-pill-lg glass">
+        <span>See All Complaints</span>
+        <span data-icon="arrowRight" data-icon-size="20"></span>
+      </a>
+    </section>
+
+    <!-- 3. Role Portals Card -> 12px gap -> Sign In Pill Below -->
+    <section class="card-action-stack">
+      <div class="list-glass-card glass">
+        <div class="list-card-header">
+          <h2>Campus Access Portals</h2>
+          <span style="font-size: 14px; color: var(--ink-secondary);">Role-isolated access</span>
+        </div>
+
+        <a href="student-login.html" class="list-row" style="text-decoration: none;">
+          <div class="list-row-left">
+            <div class="icon-tile-48" data-icon="graduation" data-icon-size="24"></div>
+            <div style="min-width: 0;">
+              <div class="row-title">Student Service Portal</div>
+              <div class="row-meta">Report faults, set priority, edit pending complaints</div>
+            </div>
+          </div>
+          <span data-icon="chevronRight" data-icon-size="20"></span>
+        </a>
+
+        <a href="staff-login.html" class="list-row" style="text-decoration: none;">
+          <div class="list-row-left">
+            <div class="icon-tile-48 in_progress" data-icon="wrench" data-icon-size="24"></div>
+            <div style="min-width: 0;">
+              <div class="row-title">Maintenance Staff Workbench</div>
+              <div class="row-meta">Update assigned work orders and view your repair tier</div>
+            </div>
+          </div>
+          <span data-icon="chevronRight" data-icon-size="20"></span>
+        </a>
+
+        <a href="admin-login.html" class="list-row" style="text-decoration: none;">
+          <div class="list-row-left">
+            <div class="icon-tile-48 assigned" data-icon="shieldCheck" data-icon-size="24"></div>
+            <div style="min-width: 0;">
+              <div class="row-title">Facility Directorate Console</div>
+              <div class="row-meta">Assign technicians, manage statuses, review staff tier rankings</div>
+            </div>
+          </div>
+          <span data-icon="chevronRight" data-icon-size="20"></span>
+        </a>
+      </div>
+
+      <a href="login.html" class="btn btn-pill-lg glass">
+        <span data-icon="login" data-icon-size="20"></span>
+        <span>Sign In to Portal</span>
+      </a>
+    </section>
+
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <footer>
+    <p>&copy; 2026 Northern University Bangladesh &middot; CampusCare Maintenance &amp; Complaint Management System</p>
+  </footer>
+
+  <script src="js/icons.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
